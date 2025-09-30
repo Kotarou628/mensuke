@@ -24,3 +24,41 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ==== UI tokens & components ==== */
+@layer components {
+  .page-bg        { @apply bg-slate-50 min-h-screen; }
+
+  .card           { @apply bg-white rounded-xl shadow-sm ring-1 ring-slate-200; }
+  .card-pad       { @apply p-3 sm:p-4; }
+
+  .btn            { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm
+                           font-medium text-white bg-sky-600 hover:bg-sky-700 active:bg-sky-800 shadow; }
+  .btn-ghost      { @apply inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm
+                           text-slate-700 hover:bg-slate-100; }
+
+  .chip           { @apply inline-flex items-center rounded-full border border-slate-300
+                           bg-white px-2 py-0.5 text-[11px] sm:text-xs shadow-sm
+                           hover:border-slate-400 transition-colors; }
+
+  .table-shell    { @apply w-full text-[12px] sm:text-sm bg-white rounded-lg overflow-hidden; }
+  .thead          { @apply bg-slate-100/80 backdrop-blur text-slate-700; }
+  .th             { @apply border border-slate-200 px-2 py-1; }
+  .time-col       { @apply bg-slate-50 font-medium sticky left-0 z-10; }
+
+  .cell           { @apply border border-slate-200 align-top p-1 min-w-[6.5rem] sm:min-w-[8rem]
+                           bg-white hover:bg-sky-50 transition-colors; }
+  .cell-empty     { @apply text-slate-300; }
+
+  .panel          { @apply h-full flex flex-col; }
+  .panel-head     { @apply sticky top-0 z-10 bg-white pb-2 border-b flex items-center justify-between; }
+
+  .avail-yes      { @apply bg-sky-100; }   /* 希望あり (✓) */
+  .avail-no       { @apply bg-slate-100; } /* 希望なし */
+
+  .time-col-w   { @apply w-[7.5rem] sm:w-[8rem]; }
+  .rowbox       { @apply min-h-[2.25rem]; }       /* ← 両テーブルの行高を統一 */
+  .chip-active  { @apply bg-sky-50 ring-2 ring-sky-400; }
+  .cell-hilite  { @apply bg-sky-50; }              /* 選択中の保護者が希望している枠 */
+  .cell-focus   { @apply ring-2 ring-sky-400; }    /* その枠に割当済み（選択中） */
+}
